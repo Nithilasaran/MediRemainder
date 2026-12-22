@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Pill, Mail, Lock, Eye, EyeOff } from "lucide-react";
@@ -26,7 +27,7 @@ function Login() {
     e.preventDefault();
 
     try {
-      const res = await fetch(`${API_URL}/auth/login`, {
+      const res = await fetch(`${API_URL}/api/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -42,10 +43,12 @@ function Login() {
         return;
       }
 
-            startSession(data.user, data.token);
+      startSession(data.user, data.token);
       navigate("/app");
-    } catch {
-      alert("Cannot reach the server. Make sure the backend is running on port 5000.");
+
+    } catch (error) {
+      console.error("Login error:", error);
+      alert("Cannot connect to the server. Please try again.");
     }
   };
 

@@ -1,8 +1,8 @@
+
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Pill, User, Mail, Lock, Eye, EyeOff } from "lucide-react";
 import { startSession } from "../utils/storage";
-
 import "../styles/auth.css";
 
 const API_URL = import.meta.env.VITE_API_URL;
@@ -11,6 +11,7 @@ function Register() {
   const navigate = useNavigate();
 
   const [showPassword, setShowPassword] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -39,7 +40,7 @@ function Register() {
     }
 
     try {
-      const res = await fetch(`${API_URL}/auth/register`, {
+      const res = await fetch(`${API_URL}/api/auth/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -56,10 +57,12 @@ function Register() {
         return;
       }
 
-            startSession(data.user, data.token);
+      startSession(data.user, data.token);
       navigate("/app");
-    } catch {
-      alert("Cannot reach the server. Make sure the backend is running on port 5000.");
+
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert("Cannot connect to the server. Please try again.");
     }
   };
 
@@ -76,6 +79,7 @@ function Register() {
 
         <form onSubmit={handleSubmit}>
           <label>Full Name</label>
+
           <div className="auth-input-wrapper">
             <User size={18} />
             <input
@@ -89,6 +93,7 @@ function Register() {
           </div>
 
           <label>Email Address</label>
+
           <div className="auth-input-wrapper">
             <Mail size={18} />
             <input
@@ -102,6 +107,7 @@ function Register() {
           </div>
 
           <label>Password</label>
+
           <div className="auth-input-wrapper">
             <Lock size={18} />
             <input
@@ -112,6 +118,7 @@ function Register() {
               onChange={handleChange}
               required
             />
+
             <button
               type="button"
               className="password-toggle"
@@ -122,6 +129,7 @@ function Register() {
           </div>
 
           <label>Confirm Password</label>
+
           <div className="auth-input-wrapper">
             <Lock size={18} />
             <input
